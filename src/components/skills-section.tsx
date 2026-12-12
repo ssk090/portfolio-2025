@@ -3,7 +3,14 @@ import { SectionHeading } from "@/components/section-heading"
 const skillGroups = [
   {
     category: "languages",
-    skills: ["TypeScript", "JavaScript", "Go", "Python"],
+    skills: [
+      "TypeScript",
+      "JavaScript",
+      "Java (AI-assisted)",
+      "Python",
+      "HTML",
+      "CSS",
+    ],
   },
   {
     category: "frontend",
@@ -21,28 +28,42 @@ const skillGroups = [
     ],
   },
   {
-    category: "backend",
-    skills: ["Node.js", "Express.js", "Spring Boot", "REST APIs", "WebSockets"],
-  },
-  {
-    category: "databases",
+    category: "frontend engineering",
     skills: [
-      "PostgreSQL",
-      "MongoDB",
-      "MySQL",
-      "Prisma ORM",
-      "SQLite",
-      "Qdrant",
-      "Firebase",
+      "Component Architecture",
+      "Responsive Design",
+      "State Management",
+      "REST API Integration",
+      "WebSockets",
+      "Unit Testing",
+      "Performance Optimization",
     ],
   },
   {
-    category: "ai / ml",
-    skills: ["Google Gemini", "Vapi AI", "Groq", "Ollama", "MCP"],
+    category: "backend",
+    skills: ["Node.js", "Express.js", "Spring Boot", "REST APIs", "Prisma ORM"],
+  },
+  {
+    category: "databases",
+    skills: ["PostgreSQL", "MongoDB", "MySQL", "Firebase Firestore"],
+  },
+  {
+    category: "applied AI",
+    skills: [
+      "Google Gemini",
+      "Vapi AI",
+      "Groq",
+      "Ollama",
+      "MCP",
+      "LLM Integration",
+      "AI-Generated Content",
+      "AI Evaluation Workflows",
+      "Conversational AI",
+    ],
   },
   {
     category: "devops & tools",
-    skills: ["Git", "Docker", "Vercel", "AWS", "Jest", "Monorepo"],
+    skills: ["Git", "Docker", "Vercel", "AWS EC2", "AWS RDS", "Jest"],
   },
 ] as const
 

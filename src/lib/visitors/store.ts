@@ -10,35 +10,48 @@ const SESSION_PREFIX = "visited_session:"
 export function createRedisStore(redis: Redis): VisitorStore {
   const setKey = "visited_sessions"
 
+  let initialized = false
+
+  // Backfill before the first write can make an empty set look complete.
+  async function ensureVisitorSet() {
+    if (initialized) return
+    if ((await redis.scard(setKey)) === 0) {
+      const ids: string[] = []
+      let cursor = "0"
+      do {
+        const [next, keys] = await redis.scan(cursor, {
+          match: `${SESSION_PREFIX}*`,
+          count: 500,
+        })
+        for (const key of keys) ids.push(key.slice(SESSION_PREFIX.length))
+        cursor = next
+      } while (cursor !== "0")
+
+      // Publish the complete index in one write, never a partial scan.
+      const [first, ...rest] = ids
+      if (first) await redis.sadd(setKey, first, ...rest)
+    }
+    initialized = true
+  }
+
   return {
     async markVisited(sessionId, data) {
-      const sessionKey = `${SESSION_PREFIX}${sessionId}`
-      const created = await redis.set(sessionKey, JSON.stringify(data), {
-        nx: true,
-      })
-      // Keep a set for O(1) cardinality regardless of nx outcome
-      // (handles legacy keys that predate the set)
+      await ensureVisitorSet()
+      const created = await redis.set(
+        `${SESSION_PREFIX}${sessionId}`,
+        JSON.stringify(data),
+        {
+          nx: true,
+        },
+      )
       await redis.sadd(setKey, sessionId)
       return created !== null
     },
 
     async count() {
-      const n = await redis.scard(setKey)
-      if (n > 0) {
-        return n
-      }
-      // Fallback for pre-migration data that only has visited_session:* keys
-      const keys = await redis.keys(`${SESSION_PREFIX}*`)
-      if (keys.length === 0) {
-        return 0
-      }
-      // Backfill the set once (one member at a time keeps typings simple)
-      for (const key of keys) {
-        await redis.sadd(setKey, key.slice(SESSION_PREFIX.length))
-      }
-      return keys.length
+      await ensureVisitorSet()
+      return redis.scard(setKey)
     },
-
   }
 }
 
@@ -83,4 +96,3 @@ export function getVisitorStore(): VisitorStore {
   singleton = createRedisStore(new Redis({ url, token }))
   return singleton
 }
-

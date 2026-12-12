@@ -10,8 +10,8 @@ type PageHeaderProps = {
 export function PageHeader({ title, description, children }: PageHeaderProps) {
   return (
     <header className="mb-8">
-      <h1 className="text-4xl font-bold mb-5 text-white flex">
-        <span className="text-accent mr-2 text-7xl font-light" aria-hidden="true">
+      <h1 className="text-4xl font-bold mb-5 flex items-baseline text-white">
+        <span className="text-accent mr-2" aria-hidden="true">
           *
         </span>
         <ScrambleText text={title} />

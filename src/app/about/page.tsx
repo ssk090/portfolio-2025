@@ -13,7 +13,7 @@ export default function AboutPage() {
 
       <section className="space-y-4 text-sm text-gray-400 leading-relaxed">
         <p>
-          I am {site.name}, a Senior Software Engineer at{" "}
+          I am {site.name}, a {site.jobTitle} at{" "}
           <a
             href={site.worksFor.url}
             target="_blank"
@@ -22,10 +22,11 @@ export default function AboutPage() {
           >
             Altir
           </a>{" "}
-          in Hyderabad, Telangana, India (April 2023 to present). I ship
-          client-facing web and mobile products with React, TypeScript, Next.js,
-          and React Native. I also use Angular and AI-assisted workflows when the
-          problem needs them.
+          in Hyderabad. I joined in April 2023 as a Senior Software Engineer and
+          became {site.jobTitle} in November 2026. I build React and React
+          Native apps, contribute to Java services, and develop AI tools for our
+          engineering team. Outside work, I’ve had 30+ pull requests merged
+          across open-source projects.
         </p>
         <p>
           Before Altir I was a Senior Systems Engineer at Infosys in Hyderabad
@@ -134,8 +135,7 @@ export default function AboutPage() {
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "About Shivananda Sai: Senior Software Engineer at Altir in Hyderabad. React, TypeScript, Next.js, React Native, Angular, and AI workflows.",
+  description: `About ${site.name}: ${site.jobTitle} at Altir in Hyderabad. React, TypeScript, Next.js, React Native, Angular, and AI workflows.`,
   alternates: pageCanonical("/about"),
   openGraph: {
     images: pageOgImages("about"),

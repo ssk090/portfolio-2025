@@ -1,6 +1,6 @@
 # Portfolio 2025
 
-Personal portfolio website for **Shivananda Sai** — a Senior Software Engineer in Hyderabad. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and MDX.
+Personal portfolio website for **Shivananda Sai** — a Lead Engineer at Altir in Hyderabad. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and MDX.
 
 Live site: [shivanandasai.xyz](https://shivanandasai.xyz/)
 
@@ -43,7 +43,11 @@ Open `http://localhost:3000`.
 
 ## Environment Variables
 
-The visitor counter persists counts in Upstash Redis:
+Set `GITHUB_TOKEN` in ignored `.env.local` and in the hosting environment before building. Use a fine-grained token with public read access only. Never use a `NEXT_PUBLIC_` variable or put credentials in the sample file.
+
+The homepage adapts [git-contri-merged](https://github.com/ssk090/git-contri-merged)'s daily merge and intensity thresholds on the server. It caches the combined calendar for an hour and links to both profiles if GitHub is unavailable. Only use accounts whose contribution counts you can publish.
+
+The visitor counter supports Redis-backed persistence with Upstash:
 
 ```env
 UPSTASH_REDIS_REST_URL=
