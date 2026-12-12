@@ -23,13 +23,22 @@ export const workCompanies: WorkCompany[] = [
     location: "hyderabad, india",
     roles: [
       {
-        title: "senior software engineer",
-        period: "apr 2023 - present",
+        title: "lead engineer",
+        period: "nov 2026 - present",
         location: "hyderabad, india",
         description: [
-          "developed and shipped production features for client-facing react and typescript applications, improving usability, performance, and reliability across core product flows",
-          "built and delivered a cross-platform react native mobile application within 2 months after independently learning the framework, receiving positive client feedback",
-          "collaborated with designers, backend engineers, and qa teams to build reusable ui components, integrate apis, fix production bugs, and deliver releases on schedule",
+          "own features across the react frontend and java backend, using ai tools to work across both codebases",
+          "build ai tools for the team to use while developing and delivering software",
+        ],
+      },
+      {
+        title: "senior software engineer",
+        period: "apr 2023 - oct 2026",
+        location: "hyderabad, india",
+        description: [
+          "learned react native and delivered a cross-platform app in two months, receiving positive client feedback",
+          "shipped react and typescript features that improved usability and reliability in core client-facing workflows",
+          "built reusable react and typescript components so teams could share ui patterns across data-heavy workflows",
         ],
       },
     ],
@@ -39,9 +48,8 @@ export const workCompanies: WorkCompany[] = [
     href: "https://www.infosys.com/",
     location: "hyderabad, india",
     description: [
-      "developed and maintained enterprise web applications using react, angular, and typescript",
-      "delivered frontend features and api integrations in agile teams",
-      "improved dashboard usability by up to 60%",
+      "improved reported usability by up to 60% on enterprise apps built with react, angular and typescript",
+      "raised unit test coverage from 65% to 85% and connected frontend workflows to spring boot apis backed by mysql",
     ],
     roles: [
       {
@@ -69,7 +77,9 @@ export const internshipItems: Item[] = [
     role: "intern",
     location: "bhubaneswar, india",
     period: "may 2018 - jun 2018",
-    description: ["learned telecom network basics in a field operations setting"],
+    description: [
+      "learned telecom network basics in a field operations setting",
+    ],
     href: "https://www.bsnl.co.in/",
   },
 ]
@@ -79,7 +89,8 @@ export const educationItems: Item[] = [
     title: "siksha o anusandhan university",
     role: "btech, electronics and communication engineering",
     period: "2016 - 2020",
-    description: [],
+    location: "bhubaneswar, india",
+    description: ["9.29 cgpa"],
     href: "https://www.soa.ac.in/",
   },
   {

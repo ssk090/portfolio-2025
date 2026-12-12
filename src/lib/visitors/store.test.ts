@@ -36,9 +36,12 @@ class FakeRedis {
     return this.sets.get(key)?.size ?? 0
   }
 
-  async keys(pattern: string) {
-    const prefix = pattern.replace(/\*$/, "")
-    return [...this.values.keys()].filter((key) => key.startsWith(prefix))
+  async scan(offset: string, { match }: { match: string }) {
+    const cursor = Number(offset)
+    const prefix = match.replace(/\*$/, "")
+    const keys = [...this.values.keys()].filter((key) => key.startsWith(prefix))
+    const next = cursor + 1 < keys.length ? cursor + 1 : 0
+    return [String(next), keys.slice(cursor, cursor + 1)]
   }
 
   seedLegacy(sessionId: string) {
@@ -68,6 +71,18 @@ visitorStoreContract("Redis", () =>
 )
 
 describe("Redis Visitor store migration", () => {
+  it("includes legacy sessions when a visit happens before the first count", async () => {
+    const redis = new FakeRedis()
+    redis.seedLegacy("legacy-a")
+    redis.seedLegacy("legacy-b")
+    const store = createRedisStore(redis as unknown as Redis)
+
+    await expect(store.markVisited("new", visitor)).resolves.toBe(true)
+    await expect(store.count()).resolves.toBe(3)
+    await expect(store.markVisited("legacy-a", visitor)).resolves.toBe(false)
+    await expect(store.count()).resolves.toBe(3)
+  })
+
   it("backfills the visitor set from legacy session keys", async () => {
     const redis = new FakeRedis()
     redis.seedLegacy("legacy-a")

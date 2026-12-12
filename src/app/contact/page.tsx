@@ -21,8 +21,8 @@ export default function ContactPage() {
         <p>
           Good context helps: role or problem, timeline, and links to the
           product or repo if you have them. I am based in Hyderabad and work as
-          a Senior Software Engineer at Altir. My day-to-day stack is React,
-          TypeScript, Next.js, React Native, Angular, and AI-assisted workflows.
+          a {site.jobTitle} at Altir. My day-to-day stack is React, TypeScript,
+          Next.js, React Native, Angular, and AI-assisted workflows.
         </p>
         <p>
           Before you write, you can skim{" "}

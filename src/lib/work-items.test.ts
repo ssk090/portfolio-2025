@@ -10,27 +10,37 @@ import { site } from "./site"
 const steDash = /\u2014|\u2013/
 
 describe("workCompanies", () => {
-  it("keeps public email on work@ and Person title Senior Software Engineer", () => {
+  it("keeps public email on work@ and current Person title", () => {
     expect(site.email).toBe("shivanandasai.work@gmail.com")
     expect(site.email).not.toContain(".38@")
-    expect(site.jobTitle).toBe("Senior Software Engineer")
+    expect(site.jobTitle).toBe("Lead Engineer")
   })
 
-  it("models Altir as one company with latest designation only", () => {
+  it("models the Altir promotion within one company", () => {
     const altir = workCompanies.find(
       (company) => company.title === "altir india private limited",
     )
     expect(altir).toBeDefined()
     expect(altir?.href).toBe("https://www.altir.co/")
     expect(altir?.location).toBe("hyderabad, india")
-    expect(altir?.roles).toHaveLength(1)
+    expect(altir?.roles).toHaveLength(2)
 
     expect(altir?.roles[0]).toMatchObject({
-      title: "senior software engineer",
-      period: "apr 2023 - present",
+      title: "lead engineer",
+      period: "nov 2026 - present",
       location: "hyderabad, india",
     })
-    expect(altir?.roles[0]?.description).toHaveLength(3)
+    expect(altir?.roles[1]).toMatchObject({
+      title: "senior software engineer",
+      period: "apr 2023 - oct 2026",
+    })
+    const current = altir?.roles[0].description?.join(" ")
+    expect(current).toContain("java backend")
+    expect(current).toContain("ai tools")
+    const senior = altir?.roles[1].description?.join(" ")
+    expect(senior).toContain("two months")
+    expect(senior).toContain("positive client feedback")
+    expect(senior).toContain("client-facing workflows")
     expect(JSON.stringify(altir)).not.toMatch(steDash)
 
     for (const role of altir?.roles ?? []) {
@@ -55,21 +65,14 @@ describe("workCompanies", () => {
     })
     expect(infosys?.roles[0]?.description).toBeUndefined()
 
-    expect(infosys?.description).toEqual([
-      "developed and maintained enterprise web applications using react, angular, and typescript",
-      "delivered frontend features and api integrations in agile teams",
-      "improved dashboard usability by up to 60%",
-    ])
-
-    const blob = infosys?.description?.join(" ").toLowerCase() ?? ""
-    expect(blob).toContain("60%")
-    expect(blob).toMatch(/react/)
-    expect(blob).toMatch(/angular/)
-    expect(blob).toMatch(/agile/)
-    expect(blob).toMatch(/api/)
-    expect(blob).not.toContain("65%")
-    expect(blob).not.toContain("85%")
-    expect(blob).not.toContain("spring boot")
+    const [usability, testing] = infosys?.description ?? []
+    expect(usability).toContain("up to 60%")
+    expect(usability).toContain("react")
+    expect(usability).toContain("angular")
+    expect(usability).toContain("typescript")
+    expect(testing).toContain("unit test coverage from 65% to 85%")
+    expect(testing).toContain("spring boot apis")
+    expect(testing).toContain("mysql")
     expect(JSON.stringify(infosys)).not.toMatch(steDash)
 
     for (const role of infosys?.roles ?? []) {
@@ -103,6 +106,7 @@ describe("workCompanies", () => {
     ])
     expect(educationItems[0]?.role.toLowerCase()).toContain("btech")
     expect(educationItems[0]?.period).toBe("2016 - 2020")
+    expect(educationItems[0]?.description).toContain("9.29 cgpa")
     expect(educationItems[1]?.role).toBe("12th")
     expect(educationItems[2]?.role).toBe("10th")
   })

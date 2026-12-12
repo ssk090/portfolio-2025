@@ -45,7 +45,9 @@ describe("markdown pages", () => {
     expect(body).toContain("/llms.txt")
     expect(body).toContain("/sitemap.xml")
     expect(body).toContain("/robots.txt")
-    expect(body).toContain("Do not treat `/api/visitors/*` as a public product API.")
+    expect(body).toContain(
+      "Do not treat `/api/visitors/*` as a public product API.",
+    )
     expect(body).not.toMatch(steDash)
   })
 
@@ -75,14 +77,18 @@ describe("markdown pages", () => {
   })
 
   it("keeps about, contact, and privacy markdown STE-friendly", () => {
-    for (const body of [aboutMarkdown(), contactMarkdown(), privacyMarkdown()]) {
+    for (const body of [
+      aboutMarkdown(),
+      contactMarkdown(),
+      privacyMarkdown(),
+    ]) {
       expect(body.length).toBeGreaterThan(200)
       expect(body).not.toMatch(steDash)
       expect(body).toContain("shivanandasai.xyz")
     }
     expect(aboutMarkdown()).toContain("Altir")
-    expect(aboutMarkdown()).toContain("Senior Software Engineer")
-    expect(aboutMarkdown()).toContain("April 2023 to present")
+    expect(aboutMarkdown()).toContain("Lead Engineer")
+    expect(aboutMarkdown()).toContain("November 2026")
     expect(aboutMarkdown()).not.toMatch(
       /(?<!Senior )Software Engineer at Altir/,
     )
