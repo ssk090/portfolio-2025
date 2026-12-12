@@ -38,6 +38,10 @@ Open `http://localhost:3000`.
 
 ## Environment Variables
 
+Set `GITHUB_TOKEN` in ignored `.env.local` and in the hosting environment before building. Use a fine-grained token with public read access only. Never use a `NEXT_PUBLIC_` variable or put credentials in the sample file.
+
+The homepage adapts [git-contri-merged](https://github.com/ssk090/git-contri-merged)'s daily merge and intensity thresholds on the server. It caches the combined calendar for an hour and links to both profiles if GitHub is unavailable. Only use accounts whose contribution counts you can publish.
+
 The visitor counter supports Redis-backed persistence with Upstash:
 
 ```env

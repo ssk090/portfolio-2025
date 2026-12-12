@@ -15,12 +15,15 @@ lightweight visitor presence counter.
 | **Writing corpus** | Module that loads, filters, sorts writings and builds page models. Interface: `published()`, `bySlug()`, `pageModel(slug)`. (`src/lib/writings.ts`) |
 | **Writing page model** | Ready-to-render bundle: Writing + reading time + published adjacency + date labels. |
 | **Writing search** | Keyboard-driven filtering and selection of published Writings. `/` opens search; arrows move selection; Enter opens the selected Writing; Escape closes and resets search. |
+| **Merged calendar** | One GitHub activity grid. Sum both profiles by date before assigning a color level. Only combined daily counts reach the browser. |
 | **Visitor presence** | Permanent cumulative unique-visitor tracking: once recorded, a visitor is never removed. Interface: `track()`, `count()`, `isBot()`. (`src/lib/visitors/`) |
 | **Visitor store** | Adapter seam for presence persistence. Redis in prod, in-memory in tests. |
 | **Site identity** | Canonical origin, author, social handles, metadata, and shared OG visual frame. |
 | **Keyboard nav** | Shared key-binding module: modifier/typing policy + scoped key maps. (`src/lib/keyboard.ts`) |
 
 ## Seams
+
+- **GitHub calendar**: server-only query and cache, validated date merge, client grid with UTC tooltips.
 
 - **Project catalog → home / projects pages** — featured slice vs full cards
 - **Writing corpus → writings list / post page** — list vs `pageModel`

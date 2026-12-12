@@ -40,7 +40,7 @@ describe("site identity", () => {
     expect(person.description).toBe(site.description)
     expect(person.url).toBe(site.origin)
     expect(person.email).toBe(site.email)
-    expect(person.jobTitle).toBe("Senior Software Engineer")
+    expect(person.jobTitle).toBe("Lead Engineer")
     expect(person.worksFor).toEqual({
       "@type": "Organization",
       name: "Altir",
@@ -103,9 +103,9 @@ describe("robots and sitemap", () => {
     expect(urls).toContain("https://shivanandasai.xyz/writings")
     expect(urls).toContain("https://shivanandasai.xyz/projects")
     expect(urls).toContain("https://shivanandasai.xyz/docs")
-    expect(urls.every((url) => url.startsWith("https://shivanandasai.xyz"))).toBe(
-      true,
-    )
+    expect(
+      urls.every((url) => url.startsWith("https://shivanandasai.xyz")),
+    ).toBe(true)
     expect(urls.some((url) => url.includes("vercel.app"))).toBe(false)
 
     const about = entries.find(

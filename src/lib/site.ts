@@ -7,11 +7,11 @@ export const site = {
   name: "Shivananda Sai",
   origin: "https://shivanandasai.xyz",
   description:
-    "Frontend / Full-Stack Engineer with 5+ years building production web and mobile apps with React, TypeScript, Next.js, React Native, and AI-powered workflows.",
+    "Lead Engineer at Altir with 6+ years building web and mobile apps with React, TypeScript, Next.js and React Native. Full-stack development, applied AI and 30+ merged open-source pull requests.",
   ogDescription:
-    "Frontend / Full-Stack Engineer specializing in React, Next.js, TypeScript, React Native, and AI-powered product workflows.",
+    "Lead Engineer at Altir in Hyderabad. Frontend, full-stack and applied AI.",
   email: "shivanandasai.work@gmail.com",
-  jobTitle: "Senior Software Engineer",
+  jobTitle: "Lead Engineer",
   worksFor: {
     name: "Altir",
     url: "https://www.altir.co/",

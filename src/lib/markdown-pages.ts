@@ -52,7 +52,7 @@ export function aboutMarkdown(): string {
   return [
     `# About ${site.name}`,
     "",
-    `${site.name} is a Senior Software Engineer at Altir in Hyderabad, India (April 2023 to present).`,
+    `${site.name} is a ${site.jobTitle} at Altir in Hyderabad, India. He joined in April 2023 and was promoted in November 2026.`,
     "He builds production web and mobile products with React, TypeScript, Next.js, React Native, Angular, and AI-assisted workflows.",
     "",
     "Before Altir he was a Senior Systems Engineer at Infosys in Hyderabad (November 2020 to March 2023).",
@@ -136,7 +136,10 @@ export function writingsIndexMarkdown(): string {
     lines.push("")
   }
 
-  lines.push(`[Home](${absoluteUrl("/")}) · [Docs](${absoluteUrl("/docs")})`, "")
+  lines.push(
+    `[Home](${absoluteUrl("/")}) · [Docs](${absoluteUrl("/docs")})`,
+    "",
+  )
   return lines.join("\n")
 }
 
@@ -163,12 +166,7 @@ export function writingMarkdown(slug: string): string | null {
 
 export function projectsMarkdown(): string {
   const projects = all()
-  const lines = [
-    "# Projects",
-    "",
-    "Selected projects. More on GitHub.",
-    "",
-  ]
+  const lines = ["# Projects", "", "Selected projects. More on GitHub.", ""]
 
   for (const project of projects) {
     lines.push(`## ${project.title}`, "")
@@ -289,8 +287,7 @@ export function notFoundMarkdown(): string {
 }
 
 export type MarkdownResolve =
-  | { status: 200; body: string }
-  | { status: 404; body: string }
+  { status: 200; body: string } | { status: 404; body: string }
 
 /** Map a URL path to a markdown representation. */
 export function resolveMarkdownPath(pathname: string): MarkdownResolve {

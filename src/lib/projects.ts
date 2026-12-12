@@ -37,7 +37,7 @@ const catalog: Project[] = [
     role: "side project",
     period: "2025",
     summary: [
-      "full-stack ai mock interview platform with role-based practice, structured feedback, and session history",
+      "full-stack ai mock interview platform with firebase authentication, interview history, and personalized feedback",
       "integrated vapi ai for real-time voice interviews and google gemini for question generation and evaluation",
     ],
     achievements: [

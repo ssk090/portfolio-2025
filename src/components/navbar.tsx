@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { SlidingDivider } from "@/components/sliding-divider"
 import { VisitorCounter } from "@/components/visitor-counter"
 import { bindKeymap } from "@/lib/keyboard"
@@ -25,23 +25,19 @@ const navItems = [
       path === "/projects" || path.startsWith("/projects/"),
   },
   {
-    href: "https://drive.google.com/file/d/1DY5NTqWczUpEiQhDVjtm1XytWSlVUd8t/view",
+    href: "https://drive.google.com/file/d/1aTXZ7JObDVr62YUksRYnaabhtW9vbjUu/view?usp=sharing",
     label: "resume",
     key: "r",
-    external: true,
   },
 ] as const
 
 export function Navbar() {
   const router = useRouter()
   const pathname = usePathname()
+  const resumeRef = useRef<HTMLAnchorElement>(null)
   const activeHref =
-    navItems.find(
-      (item) =>
-        !("external" in item && item.external) &&
-        "match" in item &&
-        item.match(pathname),
-    )?.href ?? null
+    navItems.find((item) => "match" in item && item.match(pathname))?.href ??
+    null
 
   useEffect(() => {
     return bindKeymap(
@@ -60,11 +56,7 @@ export function Navbar() {
         },
         r: (event) => {
           event.preventDefault()
-          window.open(
-            "https://drive.google.com/file/d/1DY5NTqWczUpEiQhDVjtm1XytWSlVUd8t/view",
-            "_blank",
-            "noopener,noreferrer",
-          )
+          resumeRef.current?.click()
         },
       },
       { ignoreWhenTyping: true, ignoreModifiers: true },
@@ -80,8 +72,8 @@ export function Navbar() {
             href={item.href}
             data-sliding-divider-item={item.href}
             prefetch={"prefetch" in item ? item.prefetch : undefined}
-            {...("external" in item && item.external
-              ? { target: "_blank", rel: "noopener noreferrer" }
+            {...(item.key === "r"
+              ? { ref: resumeRef, target: "_blank", rel: "noopener noreferrer" }
               : {})}
             className="hover:text-accent transition-colors duration-300 ease-in-out"
           >
