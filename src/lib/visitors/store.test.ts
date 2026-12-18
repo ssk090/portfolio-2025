@@ -47,6 +47,13 @@ class FakeRedis {
   seedLegacy(sessionId: string) {
     this.values.set(`visited_session:${sessionId}`, JSON.stringify(visitor))
   }
+
+  seedPopulatedSession(sessionId: string) {
+    this.values.set(`visited_session:${sessionId}`, JSON.stringify(visitor))
+    const set = this.sets.get("visited_sessions") ?? new Set<string>()
+    set.add(sessionId)
+    this.sets.set("visited_sessions", set)
+  }
 }
 
 function visitorStoreContract(
@@ -87,6 +94,16 @@ describe("Redis Visitor store migration", () => {
     const redis = new FakeRedis()
     redis.seedLegacy("legacy-a")
     redis.seedLegacy("legacy-b")
+    const store = createRedisStore(redis as unknown as Redis)
+
+    await expect(store.count()).resolves.toBe(2)
+    await expect(store.count()).resolves.toBe(2)
+  })
+
+  it("backfills legacy keys when a non-empty set predates the migration marker", async () => {
+    const redis = new FakeRedis()
+    redis.seedLegacy("legacy-a")
+    redis.seedPopulatedSession("session-b")
     const store = createRedisStore(redis as unknown as Redis)
 
     await expect(store.count()).resolves.toBe(2)

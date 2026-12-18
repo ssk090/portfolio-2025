@@ -2,6 +2,7 @@ import { Redis } from "@upstash/redis"
 import type { VisitorData, VisitorStore } from "./types"
 
 const SESSION_PREFIX = "visited_session:"
+const MIGRATION_KEY = "visited_sessions_migrated"
 
 /**
  * Redis adapter — production store.
@@ -12,10 +13,12 @@ export function createRedisStore(redis: Redis): VisitorStore {
 
   let initialized = false
 
-  // Backfill before the first write can make an empty set look complete.
+  // Backfill once before reads or writes can observe the set. The Redis marker
+  // also repairs a non-empty set that was populated before legacy migration,
+  // and `initialized` keeps steady-state operations at O(1) per process.
   async function ensureVisitorSet() {
     if (initialized) return
-    if ((await redis.scard(setKey)) === 0) {
+    if ((await redis.scard(MIGRATION_KEY)) === 0) {
       const ids: string[] = []
       let cursor = "0"
       do {
@@ -30,6 +33,7 @@ export function createRedisStore(redis: Redis): VisitorStore {
       // Publish the complete index in one write, never a partial scan.
       const [first, ...rest] = ids
       if (first) await redis.sadd(setKey, first, ...rest)
+      await redis.sadd(MIGRATION_KEY, "1")
     }
     initialized = true
   }
