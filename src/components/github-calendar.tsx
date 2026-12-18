@@ -1,4 +1,4 @@
-import { getContributions, profiles } from "@/lib/github-calendar"
+import { getContributions } from "@/lib/github-calendar"
 import { ContributionGrid } from "./contribution-grid"
 
 export default async function GitHubCalendar() {
@@ -7,22 +7,14 @@ export default async function GitHubCalendar() {
     <div
       className="flex justify-center my-8"
       role="group"
-      aria-label={`GitHub contributions from ${profiles.join(" and ")}`}
+      aria-label="GitHub contributions in the last year"
     >
       {days?.length ? (
         <ContributionGrid days={days} />
       ) : (
-        <div className="flex flex-wrap gap-4">
-          {profiles.map((name) => (
-            <a
-              key={name}
-              className="hover:text-accent"
-              href={`https://github.com/${name}`}
-            >
-              @{name}
-            </a>
-          ))}
-        </div>
+        <p className="text-sm text-neutral-500">
+          GitHub contributions are temporarily unavailable.
+        </p>
       )}
     </div>
   )
